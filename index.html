@@ -1,81 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OptiLab 8 — Science 8 Study Platform & AI Studio</title>
-  <meta name="description" content="Interactive bilingual (FR/EN) Science 8 study platform for Waves, Light & Optics with 3D flashcards, quizzes, AI Studio, and AI Tutor." />
+  <title>OptiLab 8 — Sciences 8 & Studio IA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
-          }
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
         }
       }
     };
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; }
-    .fade-in { animation: fadeIn 0.25s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .card-flip { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease; }
-    .card-flip:active { transform: scale(0.985); }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .card-flip { transition: transform 0.25s ease, background 0.25s ease; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
   <div id="app" class="min-h-screen flex flex-col md:flex-row"></div>
 
-  <!-- Firebase SDK (Modular v11.6.1) -->
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithCustomToken,
-      signInAnonymously,
-      signOut,
-      onAuthStateChanged
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      onSnapshot
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
-
+  <script>
     // =========================================================================
-    // FIREBASE INITIALIZATION
-    // =========================================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'optilab-8-default';
-    let auth = null;
-    let db = null;
-    let googleProvider = new GoogleAuthProvider();
-    let firebaseReady = false;
-
-    try {
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        firebaseReady = true;
-      }
-    } catch (err) {
-      console.warn('Firebase not configured in this environment:', err);
-    }
-
-    // =========================================================================
-    // PRE-LOADED DATA (FR & EN): MODULE 2 - WAVES, LIGHT & OPTICS
+    // PRE-LOADED DATA (FR & EN)
     // =========================================================================
     const INITIAL_MODULE_FR = {
       id: 'module-2-optique',
@@ -85,130 +39,113 @@
       chapters: [
         {
           id: '2.1', code: '2.1', title: 'Les propriétés des ondes',
-          summary: "Une onde est un mouvement qui transmet de l'énergie à travers la matière (médium) ou le vide, sans causer de déplacement permanent de la matière.",
-          formulas: [
-            { label: 'Fréquence', value: 'f = Osc / t (en Hertz, Hz)' },
-            { label: 'Relation inverse', value: 'Plus la longueur d’onde est courte, plus la fréquence est élevée.' }
-          ],
+          summary: "Une onde est un mouvement qui transmet de l'énergie à travers la matière ou le vide, sans déplacement permanent de la matière.",
+          formulas: [{ label: 'Fréquence', value: 'f = Osc / t (Hz)' }],
           keyPoints: [
-            "Crête : point le plus élevé d'une onde. Creux : point le plus bas.",
-            "Longueur d'onde : distance entre deux crêtes ou deux creux consécutifs (en mètres).",
-            "Amplitude : hauteur de la crête depuis la position de repos. Liée à l'énergie transmise.",
-            "Onde transversale : vibration perpendiculaire à la direction (ex. : vagues, lumière).",
-            "Onde de compression : vibration parallèle à la direction (ex. : son dans un ressort)."
+            "Crête : point le plus élevé. Creux : point le plus bas.",
+            "Longueur d'onde : distance entre deux crêtes consécutives.",
+            "Amplitude : hauteur depuis la position de repos (liée à l'énergie).",
+            "Plus la longueur d'onde est courte, plus la fréquence est élevée.",
+            "Onde transversale (vagues, lumière) vs onde de compression (son)."
           ]
         },
         {
           id: '2.2', code: '2.2', title: 'Les propriétés de la lumière visible',
-          summary: "Selon le modèle ondulatoire, la lumière voyage sous forme d'onde électromagnétique, même dans le vide, à une vitesse fulgurante.",
-          formulas: [
-            { label: 'Vitesse de la lumière (vide)', value: 'c = 300 000 km/s' },
-            { label: 'Couleurs primaires additives', value: 'Rouge + Vert + Bleu = Blanc' }
-          ],
+          summary: "La lumière voyage sous forme d'onde électromagnétique à 300 000 km/s dans le vide.",
+          formulas: [{ label: 'Vitesse de la lumière', value: 'c = 300 000 km/s' }],
           keyPoints: [
-            "Réfraction : changement de direction d'une onde passant d'une substance à une autre (prisme).",
-            "Spectre visible : Rouge, Orange, Jaune, Vert, Bleu, Indigo, Violet (400 nm à 700 nm).",
-            "Couleurs secondaires additives : Vert + Bleu = Cyan | Rouge + Vert = Jaune | Rouge + Bleu = Magenta."
+            "Spectre visible : Rouge, Orange, Jaune, Vert, Bleu, Indigo, Violet.",
+            "Couleurs primaires additives : Rouge + Vert + Bleu = Blanc.",
+            "Couleurs secondaires : R+V = Jaune, V+B = Cyan, R+B = Magenta.",
+            "Un prisme sépare la lumière blanche par réfraction."
           ]
         },
         {
-          id: '2.3', code: '2.3', title: 'La lumière et le spectre électromagnétique',
-          summary: "La lumière visible n'est qu'une minuscule bande du spectre électromagnétique qui regroupe toutes les ondes selon leur fréquence et leur énergie.",
-          formulas: [
-            { label: 'Ordre croissant d’énergie', value: 'Radio → Micro-ondes → IR → Visible → UV → X → Gamma' },
-            { label: 'Lumière visible', value: '400 nm (violet) à 700 nm (rouge)' }
-          ],
+          id: '2.3', code: '2.3', title: 'Le spectre électromagnétique',
+          summary: "La lumière visible est une petite bande du spectre électromagnétique classé par énergie.",
+          formulas: [{ label: 'Ordre croissant', value: 'Radio → Micro-ondes → IR → Visible → UV → X → Gamma' }],
           keyPoints: [
-            "Ondes radio : plus grande longueur d'onde, plus faible énergie (AM/FM, TV, IRM).",
-            "Micro-ondes : chauffent l'eau, satellites, radars météo.",
-            "Infrarouges (IR) : rayonnement thermique (télécommandes, caméras thermiques).",
-            "Ultraviolets (UV) : vitamine D, coups de soleil, partiellement absorbés par l'ozone.",
-            "Rayons X : traversent les tissus mous pour photographier les os.",
-            "Rayons gamma : plus haute énergie (nucléaire, radiothérapie)."
+            "Radio : plus faible énergie (radio, TV, IRM).",
+            "Micro-ondes : chauffage, satellites, radars.",
+            "Infrarouges (IR) : chaleur, télécommandes, caméras thermiques.",
+            "Ultraviolets (UV) : vitamine D, coups de soleil, ozone.",
+            "Rayons X : os/dents. Rayons gamma : plus haute énergie (radiothérapie)."
           ]
         },
         {
           id: '2.4', code: '2.4', title: 'Comportement de la lumière',
-          summary: "Le modèle du rayon représente le trajet de la lumière par une ligne droite. Il explique les ombres, la réflexion et la réfraction.",
-          formulas: [
-            { label: 'Loi de la réflexion', value: 'Î = R̂ (angle d’incidence = angle de réflexion)' },
-            { label: 'Angle de l’arc-en-ciel', value: 'Environ 42°' }
-          ],
+          summary: "Le modèle du rayon explique les ombres, la réflexion et la réfraction.",
+          formulas: [{ label: 'Loi de la réflexion', value: 'Î = R̂' }],
           keyPoints: [
-            "Transparent : lumière passe librement. Translucide : éparpillée. Opaque : bloquée.",
-            "Réflexion spéculaire : surface lisse (miroir). Diffuse : surface rugueuse (papier).",
-            "Réfraction air-eau : la lumière ralentit dans l'eau et se courbe vers la normale."
+            "Transparent (verre clair), Translucide (verre givré), Opaque (bois).",
+            "Réflexion spéculaire (miroir lisse) vs diffuse (papier rugueux).",
+            "Réfraction : changement de direction quand la lumière change de milieu.",
+            "Arc-en-ciel : réfraction + réflexion dans les gouttes de pluie."
           ]
         },
         {
           id: '2.5', code: '2.5', title: "L'utilisation des miroirs",
-          summary: "La forme d'un miroir (plan, concave ou convexe) détermine les caractéristiques de l'image formée.",
-          formulas: [
-            { label: 'Miroir plan', value: 'Virtuelle, même taille, même distance, inversée G-D' },
-            { label: 'Miroir convexe', value: 'Toujours droite, plus petite et virtuelle' }
-          ],
+          summary: "La forme du miroir (plan, concave, convexe) détermine l'image formée.",
+          formulas: [{ label: 'Miroir convexe', value: 'Toujours droite, plus petite, virtuelle' }],
           keyPoints: [
-            "Miroir concave (convergent) : phares d'auto, télescopes, lampes de poche.",
-            "Miroir convexe (divergent) : grand champ de vision (rétroviseurs, sécurité)."
+            "Miroir plan : même taille, même distance, inversée gauche-droite.",
+            "Miroir concave (convergent) : phares d'auto, télescopes.",
+            "Miroir convexe (divergent) : rétroviseurs, grand champ de vision."
           ]
         },
         {
           id: '2.6', code: '2.6', title: "L'utilisation des lentilles",
-          summary: "Une lentille est un matériau transparent courbé qui réfracte la lumière pour faire converger ou diverger les rayons.",
-          formulas: [
-            { label: 'Distance focale (f)', value: 'Distance centre de la lentille → foyer' },
-            { label: 'Lentille concave', value: 'Toujours droite, plus petite et virtuelle' }
-          ],
+          summary: "Une lentille réfracte la lumière pour faire converger ou diverger les rayons.",
+          formulas: [{ label: 'Lentille concave', value: 'Toujours droite, plus petite, virtuelle' }],
           keyPoints: [
             "Lentille concave (divergente) : plus mince au milieu.",
-            "Lentille convexe (convergente) : plus épaisse au milieu (effet loupe si objet à < f)."
+            "Lentille convexe (convergente) : plus épaisse au milieu (loupe si < f).",
+            "Au-delà de 2f : petite, inversée, réelle."
           ]
         },
         {
           id: '2.7', code: '2.7', title: 'La perception de la lumière',
-          summary: "L'œil humain capte la lumière, la focalise sur la rétine sous forme d'image inversée, puis le nerf optique transmet le signal au cerveau.",
-          formulas: [
-            { label: 'Champ visuel', value: 'Humain ≈ 200° | Lapin = 360°' },
-            { label: 'Rétine', value: 'Cônes (RVB) & Bâtonnets (nuit/gris)' }
-          ],
+          summary: "L'œil capte la lumière et la focalise sur la rétine sous forme d'image inversée.",
+          formulas: [{ label: 'Rétine', value: 'Cônes (couleurs) & Bâtonnets (nuit)' }],
           keyPoints: [
-            "Cornée, iris/pupille, cristallin (lentille convexe souple), rétine.",
-            "Myopie (flou de loin) → lentille concave. Hypermétropie (flou de près) → lentille convexe."
+            "Cornée, iris/pupille, cristallin (lentille convexe souple).",
+            "Myopie (flou de loin) : lentille divergente (concave).",
+            "Hypermétropie (flou de près) : lentille convergente (convexe).",
+            "Cataracte, astigmatisme, presbytie, daltonisme."
           ]
         },
         {
-          id: '2.8', code: '2.8', title: 'Le prolongement de la vision humaine',
-          summary: "Les instruments optiques utilisent des lentilles, miroirs, prismes et lasers pour voir l'infiniment petit ou très éloigné.",
-          formulas: [
-            { label: 'Fibre optique', value: 'Réflexion interne totale' }
-          ],
+          id: '2.8', code: '2.8', title: 'Le prolongement de la vision',
+          summary: "Microscopes, télescopes, caméras et fibres optiques étendent notre vision.",
+          formulas: [{ label: 'Fibre optique', value: 'Réflexion interne totale' }],
           keyPoints: [
             "Microscope composé : deux lentilles convexes (objectif + oculaire).",
             "Télescope Hubble : dans l'espace pour éviter la réfraction atmosphérique.",
-            "Appareil photo numérique : capteur DCC = rétine."
+            "Appareil photo : capteur DCC = rétine.",
+            "Laser : une seule longueur d'onde, rayons parallèles."
           ]
         }
       ],
       flashcards: [
         { id: 'f1', chapter: '2.1', front: "Qu'est-ce qu'une onde ?", back: "Un mouvement qui transmet de l'énergie sans déplacer la matière de façon permanente.", status: 'new' },
-        { id: 'f2', chapter: '2.1', front: "Formule de la fréquence et son unité ?", back: "f = Osc / t, en Hertz (Hz).", status: 'new' },
-        { id: 'f3', chapter: '2.2', front: "Vitesse de la lumière dans le vide ?", back: "c = 300 000 km/s.", status: 'new' },
-        { id: 'f4', chapter: '2.2', front: "Les 3 couleurs primaires additives ?", back: "Rouge, Vert, Bleu (RVB).", status: 'new' },
+        { id: 'f2', chapter: '2.1', front: "Formule de la fréquence ?", back: "f = Osc / t (en Hertz, Hz).", status: 'new' },
+        { id: 'f3', chapter: '2.2', front: "Vitesse de la lumière dans le vide ?", back: "300 000 km/s.", status: 'new' },
+        { id: 'f4', chapter: '2.2', front: "Couleurs primaires additives ?", back: "Rouge, Vert, Bleu (ensemble = Blanc).", status: 'new' },
         { id: 'f5', chapter: '2.3', front: "Onde la plus énergétique du spectre ?", back: "Les rayons gamma.", status: 'new' },
         { id: 'f6', chapter: '2.4', front: "Que dit la loi de la réflexion ?", back: "L'angle d'incidence égale l'angle de réflexion (Î = R̂).", status: 'new' },
-        { id: 'f7', chapter: '2.5', front: "Image dans un miroir convexe ?", back: "Toujours droite, plus petite et virtuelle.", status: 'new' },
-        { id: 'f8', chapter: '2.6', front: "Reconnaître une lentille convexe ?", back: "Plus épaisse au milieu qu'aux bords (convergente).", status: 'new' },
-        { id: 'f9', chapter: '2.7', front: "Rôle des bâtonnets ?", back: "Vision nocturne en nuances de gris.", status: 'new' },
+        { id: 'f7', chapter: '2.5', front: "Quel miroir équipe les rétroviseurs ?", back: "Un miroir convexe (divergent).", status: 'new' },
+        { id: 'f8', chapter: '2.6', front: "Différence lentille convexe vs concave ?", back: "Convexe : épaisse au milieu. Concave : mince au milieu.", status: 'new' },
+        { id: 'f9', chapter: '2.7', front: "Rôle des cônes et bâtonnets ?", back: "Cônes : couleurs (jour). Bâtonnets : nuances de gris (nuit).", status: 'new' },
         { id: 'f10', chapter: '2.8', front: "Principe de la fibre optique ?", back: "La réflexion interne totale.", status: 'new' }
       ],
       quiz: [
-        { id: 'q1', chapter: '2.1', question: "Si 10 vagues passent en 5 secondes, quelle est la fréquence ?", options: ["0,5 Hz", "2 Hz", "5 Hz", "50 Hz"], correctIndex: 1, explanation: "f = Osc / t = 10 / 5 = 2 Hz." },
+        { id: 'q1', chapter: '2.1', question: "10 vagues passent en 5 secondes. Quelle est la fréquence ?", options: ["0,5 Hz", "2 Hz", "5 Hz", "50 Hz"], correctIndex: 1, explanation: "f = 10 / 5 = 2 Hz." },
         { id: 'q2', chapter: '2.2', question: "Rouge + Bleu en lumière additive donne :", options: ["Jaune", "Cyan", "Magenta", "Blanc"], correctIndex: 2, explanation: "Rouge + Bleu = Magenta." },
-        { id: 'q3', chapter: '2.3', question: "Quelle onde possède la plus courte longueur d'onde ?", options: ["Radio", "UV", "Rayons X", "Rayons gamma"], correctIndex: 3, explanation: "Les rayons gamma ont la plus courte longueur d'onde et la plus haute énergie." },
-        { id: 'q4', chapter: '2.4', question: "Angle d'incidence = 35°. Angle de réflexion = ?", options: ["35°", "55°", "70°", "90°"], correctIndex: 0, explanation: "Selon la loi de la réflexion, Î = R̂." },
-        { id: 'q5', chapter: '2.5', question: "Rétroviseurs extérieurs d'auto :", options: ["Miroir plan", "Miroir concave", "Miroir convexe", "Prisme"], correctIndex: 2, explanation: "Le miroir convexe offre un champ de vision élargi." },
-        { id: 'q6', chapter: '2.7', question: "Lentille qui corrige la myopie :", options: ["Convexe", "Divergente (concave)", "Miroir", "Aucune"], correctIndex: 1, explanation: "La myopie se corrige avec des lentilles divergentes (concaves)." },
-        { id: 'q7', chapter: '2.8', question: "Pourquoi Hubble est-il dans l'espace ?", options: ["Plus près du Soleil", "Éviter la réfraction de l'atmosphère", "Sans électricité", "Trop lourd"], correctIndex: 1, explanation: "Pour éviter la déformation de la lumière par l'atmosphère." }
+        { id: 'q3', chapter: '2.3', question: "Quelles ondes sont émises par la chaleur ?", options: ["Infrarouges", "Micro-ondes", "UV", "Radio"], correctIndex: 0, explanation: "Les ondes infrarouges sont du rayonnement thermique." },
+        { id: 'q4', chapter: '2.4', question: "Un rayon frappe un miroir à 35°. Angle de réflexion ?", options: ["35°", "55°", "70°", "90°"], correctIndex: 0, explanation: "Selon la loi de la réflexion, Î = R̂ = 35°." },
+        { id: 'q5', chapter: '2.5', question: "Un miroir convexe donne toujours une image :", options: ["Inversée", "Plus grande", "Droite et plus petite", "Réelle"], correctIndex: 2, explanation: "Les miroirs convexes donnent toujours une image droite, plus petite et virtuelle." },
+        { id: 'q6', chapter: '2.7', question: "Quelle lentille corrige la myopie ?", options: ["Convexe", "Concave (divergente)", "Prisme", "Miroir plan"], correctIndex: 1, explanation: "La myopie se corrige avec des lentilles divergentes (concaves)." },
+        { id: 'q7', chapter: '2.8', question: "Pourquoi Hubble est-il dans l'espace ?", options: ["Plus près du Soleil", "Éviter la réfraction de l'atmosphère", "Économiser de l'énergie", "Trop lourd"], correctIndex: 1, explanation: "L'atmosphère déforme la lumière des étoiles." }
       ]
     };
 
@@ -220,140 +157,122 @@
       chapters: [
         {
           id: '2.1', code: '2.1', title: 'Properties of Waves',
-          summary: "A wave is a disturbance that transfers energy through matter or empty space without permanently displacing the matter.",
-          formulas: [
-            { label: 'Frequency', value: 'f = Cycles / t (in Hertz, Hz)' },
-            { label: 'Inverse relationship', value: 'Shorter wavelength = higher frequency.' }
-          ],
+          summary: "A wave transfers energy through matter or empty space without permanently displacing the matter.",
+          formulas: [{ label: 'Frequency', value: 'f = Cycles / t (Hz)' }],
           keyPoints: [
             "Crest: highest point. Trough: lowest point.",
-            "Wavelength: distance between two consecutive crests or troughs.",
-            "Amplitude: height from rest position, linked to energy carried.",
-            "Transverse wave: perpendicular vibration (water, light).",
-            "Compression wave: parallel vibration (sound)."
+            "Wavelength: distance between two consecutive crests.",
+            "Amplitude: height from rest position (linked to energy).",
+            "Shorter wavelength = higher frequency.",
+            "Transverse wave (water, light) vs compression wave (sound)."
           ]
         },
         {
           id: '2.2', code: '2.2', title: 'Properties of Visible Light',
-          summary: "Light travels as an electromagnetic wave, even through a vacuum, at an incredible speed.",
-          formulas: [
-            { label: 'Speed of light (vacuum)', value: 'c = 300,000 km/s' },
-            { label: 'Additive primary colours', value: 'Red + Green + Blue = White' }
-          ],
+          summary: "Light travels as an electromagnetic wave at 300,000 km/s in a vacuum.",
+          formulas: [{ label: 'Speed of light', value: 'c = 300,000 km/s' }],
           keyPoints: [
-            "Refraction: bending of light passing between substances (e.g., prism).",
-            "Visible spectrum: ROYGBIV (400 nm to 700 nm).",
-            "Secondary colours: Green + Blue = Cyan | Red + Green = Yellow | Red + Blue = Magenta."
+            "Visible spectrum: Red, Orange, Yellow, Green, Blue, Indigo, Violet.",
+            "Additive primary colours: Red + Green + Blue = White.",
+            "Secondary colours: R+G = Yellow, G+B = Cyan, R+B = Magenta.",
+            "A prism splits white light through refraction."
           ]
         },
         {
-          id: '2.3', code: '2.3', title: 'Light and the Electromagnetic Spectrum',
-          summary: "Visible light is a tiny band of the electromagnetic spectrum organized by frequency and energy.",
-          formulas: [
-            { label: 'Increasing energy', value: 'Radio → Microwaves → IR → Visible → UV → X-ray → Gamma' },
-            { label: 'Visible light', value: '400 nm (violet) to 700 nm (red)' }
-          ],
+          id: '2.3', code: '2.3', title: 'The Electromagnetic Spectrum',
+          summary: "Visible light is a tiny band of the electromagnetic spectrum ordered by energy.",
+          formulas: [{ label: 'Increasing order', value: 'Radio → Microwaves → IR → Visible → UV → X-ray → Gamma' }],
           keyPoints: [
-            "Radio waves: longest wavelength, lowest energy (AM/FM, TV, MRI).",
-            "Microwaves: heat water, satellite telecom, radar.",
-            "Infrared (IR): thermal radiation (remotes, thermal cameras).",
-            "Ultraviolet (UV): vitamin D, sunburns, partly blocked by ozone.",
-            "X-rays: pass through soft tissues to image bones.",
-            "Gamma rays: highest energy (nuclear reactions, radiotherapy)."
+            "Radio: lowest energy (radio, TV, MRI).",
+            "Microwaves: heating food, satellites, radar.",
+            "Infrared (IR): heat, remotes, thermal cameras.",
+            "Ultraviolet (UV): vitamin D, sunburns, ozone layer.",
+            "X-rays: bones/teeth. Gamma rays: highest energy (radiotherapy)."
           ]
         },
         {
           id: '2.4', code: '2.4', title: 'Behavior of Light',
-          summary: "The ray model represents light as a straight line to explain shadows, reflection, and refraction.",
-          formulas: [
-            { label: 'Law of reflection', value: 'θi = θr (incidence = reflection)' },
-            { label: 'Rainbow angle', value: 'Approx. 42°' }
-          ],
+          summary: "The ray model explains shadows, reflection, and refraction.",
+          formulas: [{ label: 'Law of reflection', value: 'θi = θr' }],
           keyPoints: [
-            "Transparent: clear pass. Translucent: scattered. Opaque: blocked.",
-            "Specular reflection: smooth surface (mirror). Diffuse: rough surface (paper).",
-            "Air-water refraction: light slows in water and bends toward the normal."
+            "Transparent (clear glass), Translucent (frosted glass), Opaque (wood).",
+            "Specular reflection (smooth mirror) vs diffuse (rough paper).",
+            "Refraction: bending of light when changing mediums.",
+            "Rainbow: refraction + reflection inside raindrops."
           ]
         },
         {
           id: '2.5', code: '2.5', title: 'Using Mirrors',
-          summary: "A mirror's shape (plane, concave, convex) determines the image formed.",
-          formulas: [
-            { label: 'Plane mirror', value: 'Virtual, same size, same distance, reversed L-R' },
-            { label: 'Convex mirror', value: 'Always upright, smaller, virtual' }
-          ],
+          summary: "The shape of a mirror (plane, concave, convex) determines the image formed.",
+          formulas: [{ label: 'Convex mirror', value: 'Always upright, smaller, virtual' }],
           keyPoints: [
-            "Concave (converging): headlights, telescopes, flashlights.",
-            "Convex (diverging): wide field of view (car side mirrors, security)."
+            "Plane mirror: same size, same distance, reversed L–R.",
+            "Concave (converging) mirror: car headlights, telescopes.",
+            "Convex (diverging) mirror: side mirrors, wide field of view."
           ]
         },
         {
           id: '2.6', code: '2.6', title: 'Using Lenses',
-          summary: "A curved transparent material that refracts light to converge or diverge rays.",
-          formulas: [
-            { label: 'Focal length (f)', value: 'Distance from lens centre to focal point' },
-            { label: 'Concave lens', value: 'Always upright, smaller, virtual' }
-          ],
+          summary: "A lens refracts light to converge or diverge light rays.",
+          formulas: [{ label: 'Concave lens', value: 'Always upright, smaller, virtual' }],
           keyPoints: [
-            "Concave (diverging): thinner in the middle.",
-            "Convex (converging): thicker in the middle (magnifying glass at < f)."
+            "Concave (diverging) lens: thinner in the middle.",
+            "Convex (converging) lens: thicker in the middle (magnifying glass if < f).",
+            "Beyond 2f: smaller, inverted, real."
           ]
         },
         {
           id: '2.7', code: '2.7', title: 'Perception of Light',
-          summary: "The human eye focuses light onto the retina as an inverted image, and the brain flips it upright.",
-          formulas: [
-            { label: 'Field of view', value: 'Human ≈ 200° | Rabbit = 360°' },
-            { label: 'Retina', value: 'Cones (RGB) & Rods (night/grey)' }
-          ],
+          summary: "The eye collects light and focuses it onto the retina as an inverted image.",
+          formulas: [{ label: 'Retina', value: 'Cones (colours) & Rods (night)' }],
           keyPoints: [
-            "Cornea, iris/pupil, flexible convex lens, retina.",
-            "Myopia (nearsighted) → concave lens. Hyperopia (farsighted) → convex lens."
+            "Cornea, iris/pupil, crystalline lens (flexible convex lens).",
+            "Myopia (nearsighted): diverging (concave) lens.",
+            "Hyperopia (farsighted): converging (convex) lens.",
+            "Cataract, astigmatism, presbyopia, colour blindness."
           ]
         },
         {
           id: '2.8', code: '2.8', title: 'Extending Human Vision',
-          summary: "Optical instruments use lenses, mirrors, prisms, and lasers to extend our sight.",
-          formulas: [
-            { label: 'Optical fibre', value: 'Total internal reflection' }
-          ],
+          summary: "Microscopes, telescopes, cameras, and optical fibres extend our vision.",
+          formulas: [{ label: 'Optical fibre', value: 'Total internal reflection' }],
           keyPoints: [
             "Compound microscope: two convex lenses (objective + eyepiece).",
-            "Hubble Telescope: orbits in space to avoid atmospheric refraction.",
-            "Digital camera: CCD sensor acts like the retina."
+            "Hubble Telescope: in space to avoid atmospheric refraction.",
+            "Digital camera: CCD sensor = retina.",
+            "Laser: single wavelength, parallel rays."
           ]
         }
       ],
       flashcards: [
         { id: 'f1', chapter: '2.1', front: "What is a wave?", back: "A disturbance that transfers energy without permanently displacing matter.", status: 'new' },
-        { id: 'f2', chapter: '2.1', front: "Formula for frequency and its unit?", back: "f = Cycles / t, measured in Hertz (Hz).", status: 'new' },
-        { id: 'f3', chapter: '2.2', front: "Speed of light in a vacuum?", back: "c = 300,000 km/s.", status: 'new' },
-        { id: 'f4', chapter: '2.2', front: "The 3 additive primary colours?", back: "Red, Green, and Blue (RGB).", status: 'new' },
-        { id: 'f5', chapter: '2.3', front: "Highest energy wave in the spectrum?", back: "Gamma rays.", status: 'new' },
+        { id: 'f2', chapter: '2.1', front: "Formula for frequency?", back: "f = Cycles / t (in Hertz, Hz).", status: 'new' },
+        { id: 'f3', chapter: '2.2', front: "Speed of light in a vacuum?", back: "300,000 km/s.", status: 'new' },
+        { id: 'f4', chapter: '2.2', front: "Additive primary colours?", back: "Red, Green, Blue (combined = White).", status: 'new' },
+        { id: 'f5', chapter: '2.3', front: "Highest-energy EM wave?", back: "Gamma rays.", status: 'new' },
         { id: 'f6', chapter: '2.4', front: "What does the law of reflection state?", back: "Angle of incidence equals angle of reflection (θi = θr).", status: 'new' },
-        { id: 'f7', chapter: '2.5', front: "Image in a convex mirror?", back: "Always upright, smaller, and virtual.", status: 'new' },
-        { id: 'f8', chapter: '2.6', front: "How to identify a convex lens?", back: "Thicker in the middle than at the edges (converging).", status: 'new' },
-        { id: 'f9', chapter: '2.7', front: "Role of rods in the retina?", back: "Night vision in shades of grey.", status: 'new' },
-        { id: 'f10', chapter: '2.8', front: "Principle behind optical fibres?", back: "Total internal reflection.", status: 'new' }
+        { id: 'f7', chapter: '2.5', front: "Which mirror is used in car side mirrors?", back: "A convex (diverging) mirror.", status: 'new' },
+        { id: 'f8', chapter: '2.6', front: "Convex vs concave lens?", back: "Convex: thicker in the middle. Concave: thinner in the middle.", status: 'new' },
+        { id: 'f9', chapter: '2.7', front: "Role of cones and rods?", back: "Cones: colour (day). Rods: shades of grey (night).", status: 'new' },
+        { id: 'f10', chapter: '2.8', front: "How does an optical fibre work?", back: "Total internal reflection.", status: 'new' }
       ],
       quiz: [
-        { id: 'q1', chapter: '2.1', question: "If 10 waves pass in 5 seconds, what is the frequency?", options: ["0.5 Hz", "2 Hz", "5 Hz", "50 Hz"], correctIndex: 1, explanation: "f = Cycles / t = 10 / 5 = 2 Hz." },
+        { id: 'q1', chapter: '2.1', question: "10 waves pass in 5 seconds. What is the frequency?", options: ["0.5 Hz", "2 Hz", "5 Hz", "50 Hz"], correctIndex: 1, explanation: "f = 10 / 5 = 2 Hz." },
         { id: 'q2', chapter: '2.2', question: "Red + Blue additive light produces:", options: ["Yellow", "Cyan", "Magenta", "White"], correctIndex: 2, explanation: "Red + Blue = Magenta." },
-        { id: 'q3', chapter: '2.3', question: "Which wave has the shortest wavelength?", options: ["Radio", "UV", "X-rays", "Gamma rays"], correctIndex: 3, explanation: "Gamma rays have the shortest wavelength and highest energy." },
-        { id: 'q4', chapter: '2.4', question: "Angle of incidence = 35°. Angle of reflection = ?", options: ["35°", "55°", "70°", "90°"], correctIndex: 0, explanation: "By the law of reflection, θi = θr." },
-        { id: 'q5', chapter: '2.5', question: "Car side mirrors use:", options: ["Plane mirror", "Concave mirror", "Convex mirror", "Prism"], correctIndex: 2, explanation: "Convex mirrors provide a wider field of view." },
-        { id: 'q6', chapter: '2.7', question: "Which lens corrects myopia?", options: ["Convex", "Diverging (concave)", "Mirror", "None"], correctIndex: 1, explanation: "Myopia is corrected with diverging (concave) lenses." },
-        { id: 'q7', chapter: '2.8', question: "Why is Hubble in space?", options: ["Closer to Sun", "Avoid atmospheric refraction", "No electricity", "Too heavy"], correctIndex: 1, explanation: "To avoid distortion from Earth's atmosphere." }
+        { id: 'q3', chapter: '2.3', question: "Which waves are emitted by warm objects?", options: ["Infrared", "Microwaves", "UV", "Radio"], correctIndex: 0, explanation: "Infrared waves are thermal radiation." },
+        { id: 'q4', chapter: '2.4', question: "A ray hits a mirror at 35°. Angle of reflection?", options: ["35°", "55°", "70°", "90°"], correctIndex: 0, explanation: "By the law of reflection, θi = θr = 35°." },
+        { id: 'q5', chapter: '2.5', question: "A convex mirror always forms an image that is:", options: ["Inverted", "Larger", "Upright and smaller", "Real"], correctIndex: 2, explanation: "Convex mirrors always produce upright, smaller, virtual images." },
+        { id: 'q6', chapter: '2.7', question: "Which lens corrects myopia (nearsightedness)?", options: ["Convex", "Concave (diverging)", "Prism", "Plane mirror"], correctIndex: 1, explanation: "Myopia is corrected with diverging (concave) lenses." },
+        { id: 'q7', chapter: '2.8', question: "Why is Hubble in space?", options: ["Closer to the Sun", "Avoid atmospheric refraction", "Save energy", "Too heavy"], correctIndex: 1, explanation: "Earth's atmosphere distorts starlight." }
       ]
     };
 
     const UI = {
       fr: {
         brandSub: 'Sciences 8 • Plateforme IA',
-        signInGoogle: 'Continuer avec Google',
+        signInGoogle: 'Créer un compte / Connexion',
         signOut: 'Déconnexion',
-        cloudSynced: 'Cloud synchronisé',
-        localMode: 'Mode invité',
+        cloudSynced: 'Compte sauvegardé',
         nav: { dashboard: 'Tableau de bord', summaries: 'Fiches', flashcards: 'Cartes', quiz: 'Quiz', aiStudio: 'Studio IA' },
         heroDesc: 'Maîtrise chaque chapitre avec des fiches, des cartes mémoire, des quiz interactifs et le Tuteur IA.',
         startQuiz: 'Lancer un Quiz',
@@ -372,14 +291,23 @@
         aiDesc: 'Colle tes notes de cours pour générer automatiquement un résumé, des cartes et un quiz.',
         aiBtn: "Générer avec l'IA",
         tutor: 'Tuteur IA',
-        askPlaceholder: 'Pose une question...'
+        askPlaceholder: 'Pose une question...',
+        authTitleSignUp: 'Créer un compte',
+        authTitleSignIn: 'Se connecter',
+        authSubtitle: 'Sauvegarde ton XP, tes chapitres maîtrisés et tes modules IA.',
+        usernamePlaceholder: "Nom d'utilisateur",
+        passwordPlaceholder: 'Mot de passe',
+        createAccountBtn: 'Créer mon compte',
+        signInBtn: 'Se connecter',
+        switchSignIn: 'Déjà un compte ? Se connecter',
+        switchSignUp: 'Pas de compte ? Créer un compte',
+        cancelBtn: 'Annuler'
       },
       en: {
         brandSub: 'Science 8 • AI Platform',
-        signInGoogle: 'Sign in with Google',
+        signInGoogle: 'Sign in / Create account',
         signOut: 'Sign out',
-        cloudSynced: 'Cloud synced',
-        localMode: 'Guest mode',
+        cloudSynced: 'Progress saved',
         nav: { dashboard: 'Dashboard', summaries: 'Summaries', flashcards: 'Flashcards', quiz: 'Quiz', aiStudio: 'AI Studio' },
         heroDesc: 'Master every chapter with concise summaries, flashcards, interactive quizzes, and the built-in AI Tutor.',
         startQuiz: 'Start Quiz',
@@ -398,13 +326,33 @@
         aiDesc: 'Paste your class notes to automatically generate a summary, flashcards, and a quiz.',
         aiBtn: 'Generate with AI',
         tutor: 'AI Tutor',
-        askPlaceholder: 'Ask a question...'
+        askPlaceholder: 'Ask a question...',
+        authTitleSignUp: 'Create an Account',
+        authTitleSignIn: 'Sign In',
+        authSubtitle: 'Save your XP, mastered chapters, and custom AI modules.',
+        usernamePlaceholder: 'Username',
+        passwordPlaceholder: 'Password',
+        createAccountBtn: 'Create Account',
+        signInBtn: 'Sign In',
+        switchSignIn: 'Already have an account? Sign in',
+        switchSignUp: 'Need an account? Sign up',
+        cancelBtn: 'Cancel'
       }
     };
 
     // =========================================================================
-    // APPLICATION STATE
+    // STATE & LOCAL ACCOUNTS
     // =========================================================================
+    const ACCOUNTS_KEY = 'optilab_accounts_v1';
+    const CURRENT_USER_KEY = 'optilab_current_user_v1';
+
+    function getStoredAccounts() {
+      try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function saveStoredAccounts(accounts) {
+      try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); } catch (e) {}
+    }
+
     const state = {
       lang: localStorage.getItem('optilab_lang') === 'en' ? 'en' : 'fr',
       darkMode: localStorage.getItem('optilab_theme') === 'dark',
@@ -423,170 +371,92 @@
       quizScore: 0,
       quizFinished: false,
       user: null,
+      authModalOpen: false,
+      authMode: 'signup',
       toast: null,
       tutorOpen: false,
       tutorLoading: false,
-      tutorMessages: [
-        { role: 'model', text: 'Hi! / Salut ! Ask me any Science 8 question!' }
-      ],
+      tutorMessages: [{ role: 'model', text: 'Hi! / Salut ! Ask me any Science 8 question!' }],
       aiLoading: false
     };
 
-    if (state.darkMode) document.documentElement.classList.add('dark');
+    (function loadInitialAccount() {
+      try {
+        const savedUsername = localStorage.getItem(CURRENT_USER_KEY);
+        if (savedUsername) {
+          const acc = getStoredAccounts()[savedUsername.toLowerCase()];
+          if (acc) {
+            state.user = { displayName: acc.username, username: acc.username };
+            state.xp = typeof acc.xp === 'number' ? acc.xp : 120;
+            state.streak = typeof acc.streak === 'number' ? acc.streak : 3;
+            state.masteredChapters = acc.masteredChapters || {};
+            state.customModules = Array.isArray(acc.customModules) ? acc.customModules : [];
+          }
+        }
+      } catch (e) {}
+    })();
+
+    function saveUserData() {
+      if (!state.user || !state.user.username) return;
+      const accounts = getStoredAccounts();
+      const key = state.user.username.toLowerCase();
+      if (accounts[key]) {
+        accounts[key].xp = state.xp;
+        accounts[key].streak = state.streak;
+        accounts[key].masteredChapters = state.masteredChapters;
+        accounts[key].customModules = state.customModules;
+        accounts[key].updatedAt = new Date().toISOString();
+        saveStoredAccounts(accounts);
+      }
+    }
 
     function showToast(msg, type = 'success') {
       state.toast = { msg, type };
       render();
-      setTimeout(() => {
-        state.toast = null;
-        render();
-      }, 3200);
+      setTimeout(() => { state.toast = null; render(); }, 3000);
     }
 
     function getActiveModule() {
-      const custom = state.customModules.find(m => m.id === state.activeModuleId);
-      if (custom) return custom;
-      return state.lang === 'en' ? INITIAL_MODULE_EN : INITIAL_MODULE_FR;
+      const base = state.lang === 'en' ? INITIAL_MODULE_EN : INITIAL_MODULE_FR;
+      if (state.activeModuleId === base.id) return base;
+      return state.customModules.find(m => m.id === state.activeModuleId) || base;
     }
 
     // =========================================================================
-    // CLOUD SYNC (FIRESTORE) & GOOGLE SIGN-IN
+    // ACTIONS
     // =========================================================================
-    async function saveUserData() {
-      if (!firebaseReady || !state.user || state.user.isAnonymous) return;
-      try {
-        const userRef = doc(db, 'artifacts', appId, 'users', state.user.uid, 'profile', 'progress');
-        await setDoc(userRef, {
-          xp: state.xp,
-          streak: state.streak,
-          masteredChapters: state.masteredChapters,
-          customModules: state.customModules,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-      } catch (e) {
-        console.warn('Cloud save failed:', e);
-      }
-    }
-
-    let unsubscribeSnapshot = null;
-    function subscribeUserData(uid) {
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
-      if (!firebaseReady || !uid) return;
-      const userRef = doc(db, 'artifacts', appId, 'users', uid, 'profile', 'progress');
-      unsubscribeSnapshot = onSnapshot(userRef, (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          if (typeof data.xp === 'number') state.xp = data.xp;
-          if (typeof data.streak === 'number') state.streak = data.streak;
-          if (data.masteredChapters) state.masteredChapters = data.masteredChapters;
-          if (Array.isArray(data.customModules)) state.customModules = data.customModules;
-          render();
-        }
-      }, (err) => console.warn('Snapshot error:', err));
-    }
-
-    if (firebaseReady) {
-      onAuthStateChanged(auth, (user) => {
-        state.user = user;
-        if (user && !user.isAnonymous) {
-          subscribeUserData(user.uid);
-        }
-        render();
-      });
-
-      // Silent auth for default session if custom token exists
-      (async () => {
-        try {
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          }
-        } catch (e) {}
-      })();
-    }
-
-    window.handleGoogleSignIn = async () => {
-      if (!firebaseReady) {
-        showToast(state.lang === 'en' ? 'Add your Firebase config to enable live Google Sign-In.' : 'Configurez Firebase pour activer Google Sign-In.', 'info');
-        return;
-      }
-      try {
-        await signInWithPopup(auth, googleProvider);
-        showToast(state.lang === 'en' ? 'Signed in with Google!' : 'Connecté avec Google !');
-      } catch (err) {
-        showToast(err.message || 'Sign-in cancelled', 'error');
-      }
-    };
-
-    window.handleSignOut = async () => {
-      if (!firebaseReady) return;
-      try {
-        if (unsubscribeSnapshot) unsubscribeSnapshot();
-        await signOut(auth);
-        state.user = null;
-        showToast(state.lang === 'en' ? 'Signed out.' : 'Déconnecté.');
-        render();
-      } catch (err) {
-        showToast('Error signing out', 'error');
-      }
-    };
-
-    // =========================================================================
-    // UI ACTIONS
-    // =========================================================================
-    window.setLang = (l) => {
-      state.lang = l;
-      localStorage.setItem('optilab_lang', l);
-      render();
-    };
-
-    window.toggleDark = () => {
+    window.setLang = (l) => { state.lang = l; localStorage.setItem('optilab_lang', l); render(); };
+    window.toggleTheme = () => {
       state.darkMode = !state.darkMode;
       localStorage.setItem('optilab_theme', state.darkMode ? 'dark' : 'light');
       document.documentElement.classList.toggle('dark', state.darkMode);
       render();
     };
-
-    window.setTab = (tab) => {
-      state.tab = tab;
-      state.fcIndex = 0;
-      state.fcFlipped = false;
-      render();
-    };
-
-    window.toggleMastery = (chId) => {
-      const mod = getActiveModule();
-      const key = `${mod.id}__${chId}`;
-      const next = !state.masteredChapters[key];
-      state.masteredChapters[key] = next;
-      if (next) {
-        state.xp += 25;
-        showToast(state.lang === 'en' ? 'Chapter mastered! +25 XP' : 'Chapitre maîtrisé ! +25 XP');
-      }
+    window.setTab = (tab) => { state.tab = tab; render(); };
+    window.setModule = (id) => { state.activeModuleId = id; state.fcIndex = 0; state.fcFlipped = false; state.quizActive = false; render(); };
+    window.toggleMaster = (chId) => {
+      const key = `${state.activeModuleId}__${chId}`;
+      state.masteredChapters[key] = !state.masteredChapters[key];
+      if (state.masteredChapters[key]) state.xp += 25;
       saveUserData();
       render();
     };
-
-    window.flipCard = () => {
-      state.fcFlipped = !state.fcFlipped;
-      render();
-    };
-
-    window.rateCard = (mastered) => {
-      if (mastered) {
-        state.xp += 10;
-        showToast(state.lang === 'en' ? 'Card mastered! +10 XP' : 'Carte maîtrisée ! +10 XP');
-        saveUserData();
-      }
-      const mod = getActiveModule();
+    window.flipCard = () => { state.fcFlipped = !state.fcFlipped; render(); };
+    window.navCard = (dir) => {
+      const len = getActiveModule().flashcards.length;
+      state.fcIndex = Math.max(0, Math.min(len - 1, state.fcIndex + dir));
       state.fcFlipped = false;
-      if (state.fcIndex < mod.flashcards.length - 1) state.fcIndex++;
-      else state.fcIndex = 0;
       render();
     };
-
+    window.masterCard = () => {
+      state.xp += 10;
+      saveUserData();
+      showToast('+10 XP!');
+      window.navCard(1);
+    };
     window.startQuiz = () => {
-      const mod = getActiveModule();
-      state.quizQuestions = [...mod.quiz].sort(() => Math.random() - 0.5);
+      const q = [...getActiveModule().quiz].sort(() => Math.random() - 0.5);
+      state.quizQuestions = q;
       state.quizIndex = 0;
       state.quizSelected = null;
       state.quizScore = 0;
@@ -595,18 +465,17 @@
       state.tab = 'quiz';
       render();
     };
-
-    window.answerQuiz = (idx) => {
+    window.selectOption = (i) => {
       if (state.quizSelected !== null) return;
-      state.quizSelected = idx;
-      if (idx === state.quizQuestions[state.quizIndex].correctIndex) {
+      state.quizSelected = i;
+      if (i === state.quizQuestions[state.quizIndex].correctIndex) {
         state.quizScore++;
         state.xp += 15;
+        saveUserData();
       }
       render();
     };
-
-    window.nextQuizQ = () => {
+    window.nextQ = () => {
       if (state.quizIndex + 1 < state.quizQuestions.length) {
         state.quizIndex++;
         state.quizSelected = null;
@@ -618,110 +487,98 @@
       render();
     };
 
-    window.toggleTutor = () => {
-      state.tutorOpen = !state.tutorOpen;
+    window.handleGoogleSignIn = () => { state.authMode = 'signup'; state.authModalOpen = true; render(); };
+    window.closeAuthModal = () => { state.authModalOpen = false; render(); };
+    window.switchAuthMode = (mode) => { state.authMode = mode; render(); };
+    window.handleAuthSubmit = (e) => {
+      e.preventDefault();
+      const username = document.getElementById('auth-username')?.value?.trim();
+      const password = document.getElementById('auth-password')?.value || '';
+      if (!username || username.length < 2) return showToast(state.lang === 'en' ? 'Username too short.' : "Nom d'utilisateur trop court.", 'error');
+      if (!password || password.length < 4) return showToast(state.lang === 'en' ? 'Password must be 4+ characters.' : 'Mot de passe : 4 caractères min.', 'error');
+      const accounts = getStoredAccounts();
+      const key = username.toLowerCase();
+      if (state.authMode === 'signup') {
+        if (accounts[key]) return showToast(state.lang === 'en' ? 'Username already taken.' : "Nom déjà pris.", 'error');
+        accounts[key] = { username, password, xp: state.xp, streak: state.streak, masteredChapters: state.masteredChapters, customModules: state.customModules };
+        saveStoredAccounts(accounts);
+        localStorage.setItem(CURRENT_USER_KEY, username);
+        state.user = { displayName: username, username };
+        state.authModalOpen = false;
+        showToast(state.lang === 'en' ? `Welcome, ${username}!` : `Bienvenue, ${username} !`);
+        render();
+      } else {
+        const existing = accounts[key];
+        if (!existing || existing.password !== password) return showToast(state.lang === 'en' ? 'Invalid username or password.' : 'Identifiants incorrects.', 'error');
+        state.xp = typeof existing.xp === 'number' ? existing.xp : 120;
+        state.streak = typeof existing.streak === 'number' ? existing.streak : 3;
+        state.masteredChapters = existing.masteredChapters || {};
+        state.customModules = Array.isArray(existing.customModules) ? existing.customModules : [];
+        localStorage.setItem(CURRENT_USER_KEY, existing.username);
+        state.user = { displayName: existing.username, username: existing.username };
+        state.authModalOpen = false;
+        showToast(state.lang === 'en' ? `Welcome back, ${existing.username}!` : `Bon retour, ${existing.username} !`);
+        render();
+      }
+    };
+    window.handleSignOut = () => {
+      localStorage.removeItem(CURRENT_USER_KEY);
+      state.user = null;
+      showToast(state.lang === 'en' ? 'Signed out.' : 'Déconnecté.');
       render();
     };
 
+    window.toggleTutor = () => { state.tutorOpen = !state.tutorOpen; render(); };
     window.sendTutor = async (e) => {
       e.preventDefault();
       const input = document.getElementById('tutor-input');
       const q = input?.value?.trim();
       if (!q || state.tutorLoading) return;
       state.tutorMessages.push({ role: 'user', text: q });
-      input.value = '';
       state.tutorLoading = true;
       render();
-
       try {
         const apiKey = '';
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const res = await fetch(url, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: q }] }],
-            systemInstruction: {
-              parts: [{ text: `You are a friendly 8th-grade science tutor. Reply concisely in ${state.lang === 'en' ? 'English' : 'French'}.` }]
-            }
+            systemInstruction: { parts: [{ text: `You are a friendly Science 8 tutor. Reply concisely in ${state.lang === 'en' ? 'English' : 'French'}.` }] }
           })
         });
         const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, try again!';
-        state.tutorMessages.push({ role: 'model', text });
+        state.tutorMessages.push({ role: 'model', text: data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Try again!' });
       } catch (err) {
-        state.tutorMessages.push({ role: 'model', text: 'Connection error. Please try again.' });
-      } finally {
-        state.tutorLoading = false;
-        render();
+        state.tutorMessages.push({ role: 'model', text: 'Connection error.' });
       }
+      state.tutorLoading = false;
+      render();
     };
 
-    window.generateModule = async (e) => {
+    window.generateAI = async (e) => {
       e.preventDefault();
-      const name = document.getElementById('ai-mod-name')?.value?.trim();
-      const notes = document.getElementById('ai-mod-notes')?.value?.trim();
-      if (!name || !notes) {
-        showToast(state.lang === 'en' ? 'Please enter a module name and notes.' : 'Veuillez entrer un nom et vos notes.', 'error');
-        return;
-      }
+      const title = document.getElementById('ai-title')?.value?.trim();
+      const notes = document.getElementById('ai-notes')?.value?.trim();
+      if (!title || !notes) return showToast(state.lang === 'en' ? 'Fill in both fields.' : 'Remplis les deux champs.', 'error');
       state.aiLoading = true;
       render();
       try {
         const apiKey = '';
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const res = await fetch(url, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: `Generate a structured study module in ${state.lang === 'en' ? 'English' : 'French'} titled "${name}" from these notes:\n${notes}` }] }],
+            contents: [{ role: 'user', parts: [{ text: `Create a Science 8 study module in ${state.lang === 'en' ? 'English' : 'French'} for "${title}" based on:\n${notes}` }] }],
             generationConfig: {
               responseMimeType: 'application/json',
               responseSchema: {
                 type: 'OBJECT',
                 properties: {
-                  subtitle: { type: 'STRING' },
-                  chapters: {
-                    type: 'ARRAY',
-                    items: {
-                      type: 'OBJECT',
-                      properties: {
-                        code: { type: 'STRING' },
-                        title: { type: 'STRING' },
-                        summary: { type: 'STRING' },
-                        keyPoints: { type: 'ARRAY', items: { type: 'STRING' } }
-                      },
-                      required: ['code', 'title', 'summary', 'keyPoints']
-                    }
-                  },
-                  flashcards: {
-                    type: 'ARRAY',
-                    items: {
-                      type: 'OBJECT',
-                      properties: {
-                        chapter: { type: 'STRING' },
-                        front: { type: 'STRING' },
-                        back: { type: 'STRING' }
-                      },
-                      required: ['chapter', 'front', 'back']
-                    }
-                  },
-                  quiz: {
-                    type: 'ARRAY',
-                    items: {
-                      type: 'OBJECT',
-                      properties: {
-                        chapter: { type: 'STRING' },
-                        question: { type: 'STRING' },
-                        options: { type: 'ARRAY', items: { type: 'STRING' } },
-                        correctIndex: { type: 'INTEGER' },
-                        explanation: { type: 'STRING' }
-                      },
-                      required: ['chapter', 'question', 'options', 'correctIndex', 'explanation']
-                    }
-                  }
-                },
-                required: ['subtitle', 'chapters', 'flashcards', 'quiz']
+                  chapters: { type: 'ARRAY', items: { type: 'OBJECT', properties: { code: { type: 'STRING' }, title: { type: 'STRING' }, summary: { type: 'STRING' }, keyPoints: { type: 'ARRAY', items: { type: 'STRING' } } } } },
+                  flashcards: { type: 'ARRAY', items: { type: 'OBJECT', properties: { chapter: { type: 'STRING' }, front: { type: 'STRING' }, back: { type: 'STRING' } } } },
+                  quiz: { type: 'ARRAY', items: { type: 'OBJECT', properties: { chapter: { type: 'STRING' }, question: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } }, correctIndex: { type: 'INTEGER' }, explanation: { type: 'STRING' } } } }
+                }
               }
             }
           })
@@ -729,313 +586,253 @@
         const data = await res.json();
         const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
         const newMod = {
-          id: `custom-${Date.now()}`,
-          title: name,
-          subtitle: parsed.subtitle || 'AI Generated Module',
+          id: 'custom-' + Date.now(),
+          title,
+          subtitle: state.lang === 'en' ? 'AI-Generated Module' : 'Module généré par IA',
           isCustom: true,
-          chapters: (parsed.chapters || []).map((c, i) => ({ ...c, id: c.code || String(i + 1), formulas: [] })),
-          flashcards: (parsed.flashcards || []).map((f, i) => ({ ...f, id: `fc-${i}`, status: 'new' })),
-          quiz: (parsed.quiz || []).map((q, i) => ({ ...q, id: `q-${i}` }))
+          chapters: (parsed.chapters || []).map((c, i) => ({ id: c.code || `${i + 1}`, code: c.code || `${i + 1}`, title: c.title, summary: c.summary, keyPoints: c.keyPoints || [] })),
+          flashcards: parsed.flashcards || [],
+          quiz: parsed.quiz || []
         };
         state.customModules.unshift(newMod);
         state.activeModuleId = newMod.id;
         state.xp += 50;
         saveUserData();
-        showToast(state.lang === 'en' ? `Module "${name}" created! +50 XP` : `Module "${name}" créé ! +50 XP`);
         state.tab = 'dashboard';
+        showToast('+50 XP!');
       } catch (err) {
-        showToast(state.lang === 'en' ? 'Failed to generate module.' : 'Erreur de génération.', 'error');
-      } finally {
-        state.aiLoading = false;
-        render();
+        showToast('AI error', 'error');
       }
+      state.aiLoading = false;
+      render();
     };
 
     // =========================================================================
-    // RENDER ENGINE
+    // RENDER
     // =========================================================================
     function render() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
       const t = UI[state.lang];
       const mod = getActiveModule();
+      const baseMod = state.lang === 'en' ? INITIAL_MODULE_EN : INITIAL_MODULE_FR;
+      const allMods = [baseMod, ...state.customModules];
       const masteredCount = mod.chapters.filter(c => state.masteredChapters[`${mod.id}__${c.id}`]).length;
-      const pct = mod.chapters.length ? Math.round((masteredCount / mod.chapters.length) * 100) : 0;
-      const isSignedIn = state.user && !state.user.isAnonymous;
+      const isSignedIn = !!state.user;
 
       const googleBtnHtml = isSignedIn
         ? `<div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <img src="${state.user.photoURL || ''}" alt="" class="w-8 h-8 rounded-full bg-indigo-500 object-cover" onerror="this.style.display='none'" />
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-white font-bold text-xs flex items-center justify-center shrink-0">
+              ${(state.user.displayName || 'S').charAt(0).toUpperCase()}
+            </div>
             <div class="flex-1 min-w-0">
-              <div class="text-xs font-bold truncate">${state.user.displayName || 'Student'}</div>
+              <div class="text-xs font-bold truncate">${state.user.displayName}</div>
               <div class="text-[10px] text-emerald-500 font-semibold">${t.cloudSynced}</div>
             </div>
             <button onclick="handleSignOut()" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500" title="${t.signOut}">
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
           </div>`
-        : `<button onclick="handleGoogleSignIn()" class="w-full flex items-center justify-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow transition text-xs font-bold text-slate-800 dark:text-slate-100">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-            </svg>
+        : `<button onclick="handleGoogleSignIn()" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-sm hover:opacity-95 transition text-xs font-bold">
+            <i data-lucide="user-plus" class="w-4 h-4 shrink-0"></i>
             <span>${t.signInGoogle}</span>
           </button>`;
 
-      let contentHtml = '';
+      let mainHtml = '';
       if (state.tab === 'dashboard') {
-        contentHtml = `
+        mainHtml = `
           <div class="space-y-6 fade-in">
-            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/20">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold mb-4">${mod.subtitle}</div>
+            <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 p-6 sm:p-8 text-white shadow-xl">
+              <div class="text-xs font-bold uppercase tracking-wider bg-white/15 inline-block px-3 py-1 rounded-full mb-3">${mod.subtitle}</div>
               <h2 class="text-2xl sm:text-4xl font-extrabold mb-3">${mod.title}</h2>
               <p class="text-indigo-100 text-sm sm:text-base max-w-2xl mb-6">${t.heroDesc}</p>
               <div class="flex flex-wrap gap-3">
-                <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 shadow-md">${t.startQuiz}</button>
-                <button onclick="setTab('flashcards')" class="px-5 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-semibold text-sm hover:bg-white/25">${t.flashcardsBtn}</button>
+                <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-sm shadow">${t.startQuiz}</button>
+                <button onclick="setTab('flashcards')" class="px-5 py-2.5 rounded-xl bg-white/20 text-white font-semibold text-sm border border-white/25">${t.flashcardsBtn}</button>
               </div>
             </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <div class="text-xs font-semibold uppercase text-slate-500 mb-1">Progress</div>
-                <div class="text-2xl font-extrabold text-indigo-500">${pct}%</div>
-              </div>
-              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <div class="text-xs font-semibold uppercase text-slate-500 mb-1">XP</div>
-                <div class="text-2xl font-extrabold text-amber-500">${state.xp}</div>
-              </div>
-              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <div class="text-xs font-semibold uppercase text-slate-500 mb-1">Flashcards</div>
-                <div class="text-2xl font-extrabold text-cyan-500">${mod.flashcards.length}</div>
-              </div>
-              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <div class="text-xs font-semibold uppercase text-slate-500 mb-1">Quiz</div>
-                <div class="text-2xl font-extrabold text-emerald-500">${mod.quiz.length}</div>
-              </div>
-            </div>
-
             <div>
-              <h3 class="text-lg font-bold mb-4">${t.chaptersTitle}</h3>
+              <h3 class="text-lg font-bold mb-3">${t.chaptersTitle} (${masteredCount}/${mod.chapters.length})</h3>
               <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                ${mod.chapters.map(ch => {
-                  const done = !!state.masteredChapters[`${mod.id}__${ch.id}`];
-                  return `
-                    <div onclick="setTab('summaries')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-pointer hover:-translate-y-0.5 hover:shadow-md transition ${done ? 'ring-2 ring-emerald-500/40' : ''}">
-                      <div class="flex items-center justify-between mb-2">
-                        <span class="px-2 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">Ch. ${ch.code}</span>
-                        ${done ? '<span class="text-emerald-500 font-bold text-xs">✓</span>' : ''}
-                      </div>
-                      <h4 class="font-bold text-sm mb-1.5">${ch.title}</h4>
-                      <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${ch.summary}</p>
-                    </div>`;
+                ${mod.chapters.map(c => {
+                  const done = !!state.masteredChapters[`${mod.id}__${c.id}`];
+                  return `<div onclick="setTab('summaries')" class="p-4 rounded-2xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 cursor-pointer hover:shadow-md transition ${done ? 'ring-2 ring-emerald-500/40' : ''}">
+                    <div class="flex justify-between items-center mb-2">
+                      <span class="px-2 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">${c.code}</span>
+                      ${done ? '<span class="text-emerald-500 text-xs font-bold">✓</span>' : ''}
+                    </div>
+                    <h4 class="font-bold text-sm mb-1">${c.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">${c.summary}</p>
+                  </div>`;
                 }).join('')}
               </div>
             </div>
           </div>`;
       } else if (state.tab === 'summaries') {
-        contentHtml = `
-          <div class="space-y-6 fade-in">
+        mainHtml = `
+          <div class="space-y-4 fade-in">
             <h2 class="text-2xl font-extrabold">${t.nav.summaries}</h2>
-            <div class="space-y-4">
-              ${mod.chapters.map(ch => {
-                const done = !!state.masteredChapters[`${mod.id}__${ch.id}`];
-                return `
-                  <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
-                      <div>
-                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold">Ch. ${ch.code}</span>
-                        <h3 class="text-lg font-bold mt-2">${ch.title}</h3>
-                      </div>
-                      <button onclick="toggleMastery('${ch.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${done ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
-                        ${done ? '✓ ' + t.mastered : t.markMastered}
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">${ch.summary}</p>
-                    ${ch.formulas && ch.formulas.length ? `
-                      <div class="grid sm:grid-cols-2 gap-3 mb-4">
-                        ${ch.formulas.map(f => `
-                          <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
-                            <div class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">${f.label}</div>
-                            <div class="font-mono text-sm font-semibold mt-0.5">${f.value}</div>
-                          </div>
-                        `).join('')}
-                      </div>` : ''}
-                    <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-                      ${ch.keyPoints.map(pt => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0"></span><span>${pt}</span></li>`).join('')}
-                    </ul>
-                  </div>`;
-              }).join('')}
-            </div>
+            ${mod.chapters.map(c => {
+              const done = !!state.masteredChapters[`${mod.id}__${c.id}`];
+              return `<div class="p-6 rounded-2xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                  <h3 class="text-lg font-bold">${c.code} — ${c.title}</h3>
+                  <button onclick="toggleMaster('${c.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${done ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'}">
+                    ${done ? '✓ ' + t.mastered : t.markMastered}
+                  </button>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300">${c.summary}</p>
+                <ul class="space-y-1.5 text-sm">
+                  ${(c.keyPoints || []).map(p => `<li class="flex gap-2"><span class="text-cyan-500">•</span><span>${p}</span></li>`).join('')}
+                </ul>
+              </div>`;
+            }).join('')}
           </div>`;
       } else if (state.tab === 'flashcards') {
-        const card = mod.flashcards[state.fcIndex] || mod.flashcards[0];
-        contentHtml = `
-          <div class="max-w-2xl mx-auto space-y-6 fade-in">
-            <div class="text-center">
-              <h2 class="text-2xl font-extrabold">${t.nav.flashcards}</h2>
-              <p class="text-xs font-semibold text-indigo-500 mt-1">${state.fcIndex + 1} / ${mod.flashcards.length} • Ch. ${card.chapter}</p>
+        const fc = mod.flashcards[state.fcIndex] || mod.flashcards[0];
+        mainHtml = `
+          <div class="max-w-xl mx-auto space-y-5 fade-in">
+            <div class="text-center text-xs font-bold text-indigo-500">${state.fcIndex + 1} / ${mod.flashcards.length}</div>
+            <div onclick="flipCard()" class="card-flip cursor-pointer min-h-[260px] rounded-3xl p-8 flex flex-col items-center justify-center text-center text-white shadow-xl" style="background: ${state.fcFlipped ? 'linear-gradient(135deg,#059669,#0d9488)' : 'linear-gradient(135deg,#4f46e5,#0284c7)'}">
+              <div class="text-lg sm:text-xl font-bold">${state.fcFlipped ? fc.back : fc.front}</div>
+              <div class="text-xs opacity-75 mt-5">${t.clickFlip}</div>
             </div>
-            <div onclick="flipCard()" class="card-flip cursor-pointer select-none min-h-[260px] flex flex-col items-center justify-center p-8 rounded-3xl text-white shadow-xl text-center relative" style="background: ${state.fcFlipped ? 'linear-gradient(135deg, #059669 0%, #0d9488 100%)' : 'linear-gradient(135deg, #4f46e5 0%, #0284c7 100%)'}">
-              <span class="absolute top-4 right-5 text-[11px] font-bold uppercase opacity-75">${state.fcFlipped ? (state.lang === 'en' ? 'Answer' : 'Réponse') : (state.lang === 'en' ? 'Question' : 'Question')}</span>
-              <div class="text-lg sm:text-xl font-bold leading-relaxed">${state.fcFlipped ? card.back : card.front}</div>
-              <span class="absolute bottom-4 text-xs opacity-75">${t.clickFlip}</span>
-            </div>
-            <div class="flex items-center justify-center gap-3">
-              <button onclick="rateCard(false)" class="px-5 py-2.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-sm hover:bg-amber-500/25 transition">${t.toReview}</button>
-              <button onclick="rateCard(true)" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-600 transition shadow-md">${t.gotIt}</button>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="navCard(-1)" class="px-4 py-2 rounded-xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 font-bold text-sm">←</button>
+              <button onclick="navCard(1)" class="px-4 py-2 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-sm">${t.toReview}</button>
+              <button onclick="masterCard()" class="px-4 py-2 rounded-xl bg-emerald-500 text-white font-bold text-sm">${t.gotIt}</button>
+              <button onclick="navCard(1)" class="px-4 py-2 rounded-xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 font-bold text-sm">→</button>
             </div>
           </div>`;
       } else if (state.tab === 'quiz') {
         if (!state.quizActive) {
-          contentHtml = `
-            <div class="max-w-xl mx-auto p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-sm fade-in">
-              <h2 class="text-2xl font-extrabold mb-3">${t.quizReady}</h2>
-              <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">${mod.quiz.length} questions</p>
-              <button onclick="startQuiz()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold text-sm shadow-lg">${t.startQuiz}</button>
-            </div>`;
+          mainHtml = `<div class="max-w-lg mx-auto p-8 rounded-3xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-center space-y-4 fade-in">
+            <h2 class="text-2xl font-extrabold">${t.quizReady}</h2>
+            <button onclick="startQuiz()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold text-sm shadow-lg">${t.startQuiz}</button>
+          </div>`;
         } else if (state.quizFinished) {
-          const scorePct = Math.round((state.quizScore / state.quizQuestions.length) * 100);
-          contentHtml = `
-            <div class="max-w-xl mx-auto p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-sm fade-in">
-              <h2 class="text-3xl font-extrabold mb-2">${state.quizScore} / ${state.quizQuestions.length}</h2>
-              <p class="text-indigo-500 font-bold text-sm mb-6">${scorePct}% • +${state.quizScore * 15} XP</p>
-              <button onclick="startQuiz()" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">${t.newQuiz}</button>
-            </div>`;
+          mainHtml = `<div class="max-w-lg mx-auto p-8 rounded-3xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-center space-y-4 fade-in">
+            <h2 class="text-4xl font-extrabold">${state.quizScore} / ${state.quizQuestions.length}</h2>
+            <p class="text-indigo-500 font-bold">+${state.quizScore * 15} XP</p>
+            <button onclick="startQuiz()" class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm">${t.newQuiz}</button>
+          </div>`;
         } else {
           const q = state.quizQuestions[state.quizIndex];
-          contentHtml = `
-            <div class="max-w-2xl mx-auto p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm fade-in">
-              <div class="flex justify-between text-xs font-bold mb-4">
-                <span class="text-indigo-500">Q ${state.quizIndex + 1} / ${state.quizQuestions.length}</span>
-                <span class="text-emerald-500">Score: ${state.quizScore}</span>
-              </div>
-              <h3 class="text-lg font-bold mb-5">${q.question}</h3>
-              <div class="space-y-3 mb-5">
-                ${q.options.map((opt, idx) => {
-                  let cls = 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
-                  if (state.quizSelected !== null) {
-                    if (idx === q.correctIndex) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300';
-                    else if (idx === state.quizSelected) cls = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300';
-                  }
-                  return `<button onclick="answerQuiz(${idx})" ${state.quizSelected !== null ? 'disabled' : ''} class="w-full text-left p-4 rounded-xl border-2 text-sm font-medium transition ${cls}">${opt}</button>`;
-                }).join('')}
-              </div>
-              ${state.quizSelected !== null ? `
-                <div class="p-4 rounded-xl bg-indigo-500/10 text-sm mb-4">${q.explanation}</div>
-                <button onclick="nextQuizQ()" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm">${state.quizIndex + 1 === state.quizQuestions.length ? t.seeScore : t.nextQ}</button>
-              ` : ''}
-            </div>`;
-        }
-      } else if (state.tab === 'ai-studio') {
-        contentHtml = `
-          <div class="max-w-2xl mx-auto space-y-5 fade-in">
-            <div>
-              <h2 class="text-2xl font-extrabold">${t.aiTitle}</h2>
-              <p class="text-sm text-slate-500 dark:text-slate-400">${t.aiDesc}</p>
+          mainHtml = `<div class="max-w-xl mx-auto p-6 sm:p-8 rounded-3xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 space-y-5 fade-in">
+            <div class="flex justify-between text-xs font-bold"><span class="text-indigo-500">Q ${state.quizIndex + 1}/${state.quizQuestions.length}</span><span class="text-emerald-500">Score: ${state.quizScore}</span></div>
+            <h3 class="text-lg font-bold">${q.question}</h3>
+            <div class="space-y-2.5">
+              ${q.options.map((opt, idx) => {
+                let cls = 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+                if (state.quizSelected !== null) {
+                  if (idx === q.correctIndex) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300';
+                  else if (idx === state.quizSelected) cls = 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300';
+                }
+                return `<button onclick="selectOption(${idx})" class="w-full text-left p-3.5 rounded-xl border-2 text-sm font-medium ${cls}">${opt}</button>`;
+              }).join('')}
             </div>
-            <form onsubmit="generateModule(event)" class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-              <input id="ai-mod-name" type="text" placeholder="${state.lang === 'en' ? 'Module name (e.g., Fluids)' : 'Nom du module (ex : Les fluides)'}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
-              <textarea id="ai-mod-notes" rows="6" placeholder="${state.lang === 'en' ? 'Paste your notes here...' : 'Colle tes notes ici...'}" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-              <button type="submit" ${state.aiLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold text-sm shadow-lg disabled:opacity-60">
-                ${state.aiLoading ? '...' : t.aiBtn}
-              </button>
-            </form>
+            ${state.quizSelected !== null ? `<div class="space-y-3">
+              <div class="p-3 rounded-xl bg-indigo-500/10 text-sm">${q.explanation}</div>
+              <button onclick="nextQ()" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm">${state.quizIndex + 1 === state.quizQuestions.length ? t.seeScore : t.nextQ}</button>
+            </div>` : ''}
           </div>`;
+        }
+      } else if (state.tab === 'aiStudio') {
+        mainHtml = `
+          <form onsubmit="generateAI(event)" class="max-w-2xl mx-auto p-6 sm:p-8 rounded-3xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 space-y-4 fade-in">
+            <h2 class="text-2xl font-extrabold">${t.aiTitle}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">${t.aiDesc}</p>
+            <input id="ai-title" placeholder="Module 3: Fluids / Les fluides" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+            <textarea id="ai-notes" rows="6" placeholder="Paste notes here..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+            <button type="submit" ${state.aiLoading ? 'disabled' : ''} class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold text-sm shadow-lg">${state.aiLoading ? '...' : t.aiBtn}</button>
+          </form>`;
       }
 
-      const appEl = document.getElementById('app');
-      appEl.innerHTML = `
-        ${state.toast ? `
-          <div class="fixed top-5 right-5 z-50 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold text-white ${state.toast.type === 'error' ? 'bg-rose-600' : 'bg-indigo-600'}">
-            ${state.toast.msg}
+      document.getElementById('app').innerHTML = `
+        ${state.toast ? `<div class="fixed top-5 right-5 z-50 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold text-white ${state.toast.type === 'error' ? 'bg-rose-600' : 'bg-indigo-600'}">${state.toast.msg}</div>` : ''}
+
+        ${state.authModalOpen ? `
+          <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm fade-in">
+            <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-xl font-extrabold">${state.authMode === 'signup' ? t.authTitleSignUp : t.authTitleSignIn}</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${t.authSubtitle}</p>
+                </div>
+                <button onclick="closeAuthModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+              </div>
+              <form onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+                <input id="auth-username" type="text" required placeholder="${t.usernamePlaceholder}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="auth-password" type="password" required placeholder="${t.passwordPlaceholder}" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold text-sm shadow-lg hover:opacity-95 transition">
+                  ${state.authMode === 'signup' ? t.createAccountBtn : t.signInBtn}
+                </button>
+              </form>
+              <div class="flex items-center justify-between text-xs pt-1">
+                <button onclick="switchAuthMode('${state.authMode === 'signup' ? 'signin' : 'signup'}')" class="text-indigo-500 font-semibold hover:underline">
+                  ${state.authMode === 'signup' ? t.switchSignIn : t.switchSignUp}
+                </button>
+                <button onclick="closeAuthModal()" class="text-slate-500 hover:underline">${t.cancelBtn}</button>
+              </div>
+            </div>
           </div>` : ''}
 
         <aside class="hidden md:flex md:flex-col md:w-72 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 justify-between shrink-0">
-          <div class="space-y-6">
+          <div class="space-y-5">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-lg">
-                <i data-lucide="waves" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <h1 class="font-bold text-lg leading-tight">OptiLab 8</h1>
-                <p class="text-xs text-slate-500 dark:text-slate-400">${t.brandSub}</p>
-              </div>
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow"><i data-lucide="waves" class="w-5 h-5"></i></div>
+              <div><h1 class="font-extrabold text-lg leading-tight">OptiLab 8</h1><p class="text-[11px] text-slate-500">${t.brandSub}</p></div>
             </div>
-
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-500 uppercase">Lang</span>
-              <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800">
                 <button onclick="setLang('fr')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.lang === 'fr' ? 'bg-indigo-600 text-white' : 'text-slate-500'}">FR</button>
                 <button onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.lang === 'en' ? 'bg-indigo-600 text-white' : 'text-slate-500'}">EN</button>
               </div>
+              <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800"><i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="w-4 h-4"></i></button>
             </div>
-
-            <nav class="space-y-1.5">
-              ${Object.entries(t.nav).map(([key, label]) => `
-                <button onclick="setTab('${key === 'aiStudio' ? 'ai-studio' : key}')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${state.tab === (key === 'aiStudio' ? 'ai-studio' : key) ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
-                  ${label}
-                </button>
+            <select onchange="setModule(this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+              ${allMods.map(m => `<option value="${m.id}" ${m.id === state.activeModuleId ? 'selected' : ''}>${m.title}</option>`).join('')}
+            </select>
+            <nav class="space-y-1">
+              ${Object.entries(t.nav).map(([k, label]) => `
+                <button onclick="setTab('${k}')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${state.tab === k ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${label}</button>
               `).join('')}
             </nav>
           </div>
-
           <div class="space-y-3">
-            <button onclick="toggleDark()" class="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
-              ${state.darkMode ? '☀️ Light' : '🌙 Dark'}
-            </button>
+            <div class="flex justify-between px-3 py-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold">
+              <span>⚡ ${state.xp} XP</span><span>🔥 ${state.streak}d</span>
+            </div>
             ${googleBtnHtml}
           </div>
         </aside>
 
         <header class="md:hidden flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 z-30">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white">
-              <i data-lucide="waves" class="w-4 h-4"></i>
-            </div>
-            <span class="font-bold">OptiLab 8</span>
-          </div>
+          <div class="font-extrabold">OptiLab 8</div>
           <div class="flex items-center gap-2">
             <button onclick="setLang('${state.lang === 'fr' ? 'en' : 'fr'}')" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">${state.lang.toUpperCase()}</button>
-            <button onclick="toggleDark()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">${state.darkMode ? '☀️' : '🌙'}</button>
+            <button onclick="handleGoogleSignIn()" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">${isSignedIn ? state.user.displayName : 'Sign in'}</button>
+            <button onclick="toggleTheme()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800"><i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="w-4 h-4"></i></button>
           </div>
         </header>
 
-        <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full pb-24">
-          ${contentHtml}
-        </main>
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full pb-24">${mainHtml}</main>
 
         <div class="fixed bottom-5 right-5 z-40">
-          ${!state.tutorOpen ? `
-            <button onclick="toggleTutor()" class="flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold text-sm shadow-xl">
-              <i data-lucide="message-circle" class="w-5 h-5"></i>
-              <span class="hidden sm:inline">${t.tutor}</span>
-            </button>
-          ` : `
-            <div class="w-[calc(100vw-2.5rem)] sm:w-96 h-[420px] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
-              <div class="px-4 py-3 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white flex items-center justify-between">
-                <span class="font-bold text-sm">${t.tutor}</span>
-                <button onclick="toggleTutor()" class="p-1 hover:bg-white/20 rounded-lg">✕</button>
-              </div>
-              <div class="flex-1 overflow-y-auto p-4 space-y-2.5 text-sm">
-                ${state.tutorMessages.map(m => `
-                  <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
-                    <div class="max-w-[85%] px-3 py-2 rounded-2xl ${m.role === 'user' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'}">${m.text}</div>
-                  </div>
-                `).join('')}
-              </div>
-              <form onsubmit="sendTutor(event)" class="p-3 border-t border-slate-200 dark:border-slate-800 flex gap-2">
-                <input id="tutor-input" type="text" placeholder="${t.askPlaceholder}" class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm outline-none" />
-                <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">→</button>
-              </form>
-            </div>
-          `}
+          ${!state.tutorOpen
+            ? `<button onclick="toggleTutor()" class="px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-bold text-sm shadow-xl">${t.tutor}</button>`
+            : `<div class="w-80 sm:w-96 h-96 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden">
+                <div class="px-4 py-3 bg-indigo-600 text-white flex justify-between items-center font-bold text-sm"><span>${t.tutor}</span><button onclick="toggleTutor()">✕</button></div>
+                <div class="flex-1 overflow-y-auto p-3 space-y-2 text-xs">
+                  ${state.tutorMessages.map(m => `<div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}"><div class="max-w-[85%] px-3 py-2 rounded-2xl ${m.role === 'user' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${m.text}</div></div>`).join('')}
+                </div>
+                <form onsubmit="sendTutor(event)" class="p-2 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+                  <input id="tutor-input" placeholder="${t.askPlaceholder}" class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none" />
+                  <button type="submit" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">→</button>
+                </form>
+              </div>`}
         </div>
       `;
-
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      if (window.lucide) lucide.createIcons();
     }
 
     render();
